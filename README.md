@@ -2,7 +2,7 @@
 
 The protocol side of a Wayland compositor, in pure Dart. It speaks the wire format, keeps each client's objects, passes file descriptors over the Unix socket, and generates a typed class for every interface from the upstream protocol XML. Rendering, windows and input are up to you, so it fits inside a Flutter app as well as on a bare Linux machine.
 
-It was written for [Otter](https://github.com/SoFluffyOS/otter), where Linux programs running in a Debian container on Android open as Otter windows.
+It was written for Otter, where Linux programs running in a Debian container on Android open as Otter windows.
 
 ## ✨ What it does
 
