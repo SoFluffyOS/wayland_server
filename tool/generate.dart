@@ -26,6 +26,10 @@ const _protocols = [
     'third_party/wayland-protocols/staging/cursor-shape/cursor-shape-v1.xml',
   ),
   (
+    'xdg_dialog',
+    'third_party/wayland-protocols/staging/xdg-dialog/xdg-dialog-v1.xml',
+  ),
+  (
     'text_input',
     'third_party/wayland-protocols/unstable/text-input/text-input-unstable-v3.xml',
   ),
