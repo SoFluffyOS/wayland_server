@@ -12,7 +12,8 @@ abstract interface class Transport {
     void Function() onClosed,
   );
 
-  /// Sends [bytes], with [fds] beside them. The caller keeps owning [fds].
+  /// Sends [bytes], with [fds] beside them. The transport owns [fds] from
+  /// here, and closes them once they've gone out or the connection ends.
   void send(Uint8List bytes, List<Fd> fds);
 
   /// Ends the connection.

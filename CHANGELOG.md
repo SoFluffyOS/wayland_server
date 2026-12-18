@@ -4,3 +4,4 @@
 - Unix sockets with file descriptors.
 - Generated interfaces for the core protocol, xdg-shell, viewporter, xdg-decoration, fractional-scale, cursor-shape and text-input v3.
 - Shared-memory pools and buffers.
+- A descriptor sent in an event is closed once it has gone out, as libwayland does; `Fd.socket` sends one end of a socket pair in place of a pipe.

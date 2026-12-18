@@ -70,9 +70,15 @@ final class UnixSocketTransport implements Transport {
             ? _socket.write(bytes)
             : _socket.sendMessage([
                 SocketControlMessage.fromHandles([
-                  for (final fd in fds) ResourceHandle.fromFile(fd.file),
+                  for (final fd in fds) fd.handle,
                 ]),
               ], bytes);
+        if (written > 0) {
+          // The client has its own copies now.
+          for (final fd in fds) {
+            fd.close();
+          }
+        }
         if (written == bytes.length) {
           _queue.removeFirst();
           continue;
@@ -108,6 +114,11 @@ final class UnixSocketTransport implements Transport {
       return;
     }
     _closed = true;
+    for (final (_, fds) in _queue) {
+      for (final fd in fds) {
+        fd.close();
+      }
+    }
     _queue.clear();
     unawaited(_subscription?.cancel());
     unawaited(_socket.close());
