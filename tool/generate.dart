@@ -30,6 +30,14 @@ const _protocols = [
     'third_party/wayland-protocols/staging/xdg-dialog/xdg-dialog-v1.xml',
   ),
   (
+    'xwayland_shell',
+    'third_party/wayland-protocols/staging/xwayland-shell/xwayland-shell-v1.xml',
+  ),
+  (
+    'xdg_output',
+    'third_party/wayland-protocols/unstable/xdg-output/xdg-output-unstable-v1.xml',
+  ),
+  (
     'text_input',
     'third_party/wayland-protocols/unstable/text-input/text-input-unstable-v3.xml',
   ),

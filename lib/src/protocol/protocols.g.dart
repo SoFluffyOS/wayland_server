@@ -8,7 +8,9 @@ import 'viewporter.g.dart';
 import 'wayland.g.dart';
 import 'xdg_decoration.g.dart';
 import 'xdg_dialog.g.dart';
+import 'xdg_output.g.dart';
 import 'xdg_shell.g.dart';
+import 'xwayland_shell.g.dart';
 
 export 'cursor_shape.g.dart';
 export 'fractional_scale.g.dart';
@@ -17,7 +19,9 @@ export 'viewporter.g.dart';
 export 'wayland.g.dart';
 export 'xdg_decoration.g.dart';
 export 'xdg_dialog.g.dart';
+export 'xdg_output.g.dart';
 export 'xdg_shell.g.dart';
+export 'xwayland_shell.g.dart';
 
 /// Makes a resource of every interface this library knows, by name.
 const Map<String, ResourceFactory> knownInterfaces = {
@@ -28,5 +32,7 @@ const Map<String, ResourceFactory> knownInterfaces = {
   ...waylandInterfaces,
   ...xdgDecorationInterfaces,
   ...xdgDialogInterfaces,
+  ...xdgOutputInterfaces,
   ...xdgShellInterfaces,
+  ...xwaylandShellInterfaces,
 };
