@@ -40,7 +40,7 @@ Programs started with `WAYLAND_DISPLAY=wayland-1` connect to it. `test/linux_tes
 
 ## 💻 Platforms
 
-Linux, where Dart can pass descriptors on a Unix socket. On Android the Dart SDK doesn't support `readMessage` yet, so Otter supplies its own `Transport` there. The wire format, the objects and the tests run anywhere, Windows included.
+Linux and Android, where Dart passes descriptors on a Unix socket (`RawSocket.readMessage` and `sendMessage`; the SDK's docs call Android unsupported, but its source builds the same `recvmsg` code for both). Any other way to carry bytes and descriptors plugs in as a `Transport`. The wire format, the objects and the tests run anywhere, Windows included.
 
 ## 🛠️ Develop
 
