@@ -42,12 +42,28 @@ final class ShmPool {
   int _size;
   int _users = 1;
 
+  final _onClose = <void Function()>[];
+
   /// The pool's size in bytes.
   int get size => _size;
+
+  /// The pool's shared memory, for native code that reads it without a copy
+  /// through Dart: see [Fd.number]. The pool owns it and closes it.
+  ///
+  /// The client can make the file shorter at any time, whatever [size] says,
+  /// so read it as a file: touching a mapping past its end is a `SIGBUS`.
+  Fd get fd => _fd;
+
+  /// Runs [callback] once the pool and all its buffers are gone, just before
+  /// [fd] is closed.
+  void onClose(void Function() callback) => _onClose.add(callback);
 
   void _release() {
     _users--;
     if (_users == 0) {
+      for (final callback in _onClose) {
+        callback();
+      }
       _fd.close();
     }
   }
@@ -79,6 +95,9 @@ final class ShmBuffer {
   );
 
   final ShmPool _pool;
+
+  /// The pool the buffer is cut from.
+  ShmPool get pool => _pool;
 
   /// Where the buffer starts in its pool.
   final int offset;

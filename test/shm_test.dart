@@ -81,6 +81,21 @@ void main() {
     expect(fd.closed, isTrue);
   });
 
+  test('native code gets the pool, and is told before it closes', () {
+    final fd = pool(64);
+    final client = connect()
+      ..request(3, WlShm.iface, 0, [4, fd, 64])
+      ..request(4, WlShmPool.iface, 0, [5, 0, 2, 2, 8, WlShmFormat.argb8888])
+      ..request(4, WlShmPool.iface, 1, []);
+    final memory = Shm.of(client.client[5]! as WlBuffer)!.pool;
+    expect(memory.fd, same(fd));
+    final told = <bool>[];
+    memory.onClose(() => told.add(fd.closed));
+    client.client.close();
+    expect(told, [false]);
+    expect(fd.closed, isTrue);
+  });
+
   test('a client disconnecting closes its pools', () {
     final fd = pool(64);
     connect()
