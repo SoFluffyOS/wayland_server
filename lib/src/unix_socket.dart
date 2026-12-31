@@ -35,9 +35,7 @@ final class UnixSocketTransport implements Transport {
               return;
             }
             final fds = [
-              for (final control in message.controlMessages)
-                for (final handle in control.extractHandles())
-                  Fd(handle.toFile()),
+              for (final control in message.controlMessages) ..._fds(control),
             ];
             onData(message.data, fds);
           case RawSocketEvent.write:
@@ -51,6 +49,22 @@ final class UnixSocketTransport implements Transport {
       onError: (Object _) => _end(),
       onDone: _end,
     );
+  }
+
+  /// The descriptors in [control], which holds their numbers, four bytes
+  /// each.
+  static Iterable<Fd> _fds(SocketControlMessage control) {
+    final data = control.data;
+    final numbers = ByteData.sublistView(data);
+    return [
+      for (final (i, handle) in control.extractHandles().indexed)
+        Fd(
+          handle.toFile(),
+          number: 4 * i + 4 <= data.length
+              ? numbers.getInt32(4 * i, Endian.host)
+              : null,
+        ),
+    ];
   }
 
   @override

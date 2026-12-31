@@ -72,4 +72,42 @@ void main() {
     await program.close();
     await kept.close();
   });
+
+  test('a received descriptor knows its number', () async {
+    final (compositor, program) = await _pair(dir, 'wayland');
+    final names = ['first', 'second'];
+    final files = [
+      for (final name in names)
+        (File('${dir.path}/$name')..writeAsStringSync(name)).openSync(),
+    ];
+    final received = Completer<List<Fd>>();
+    final transport = UnixSocketTransport(compositor)
+      ..start((_, fds) => received.complete(fds), () {});
+    program.sendMessage(
+      [
+        SocketControlMessage.fromHandles([
+          for (final file in files) ResourceHandle.fromFile(file),
+        ]),
+      ],
+      [1],
+    );
+
+    final fds = await received.future;
+    expect(
+      [for (final fd in fds) Link('/proc/self/fd/${fd.number}').targetSync()],
+      [
+        for (final name in names)
+          File('${dir.path}/$name').resolveSymbolicLinksSync(),
+      ],
+    );
+
+    for (final fd in fds) {
+      fd.close();
+    }
+    for (final file in files) {
+      file.closeSync();
+    }
+    transport.close();
+    await program.close();
+  });
 }

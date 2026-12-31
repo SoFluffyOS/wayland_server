@@ -9,11 +9,18 @@ import 'dart:io';
 /// out, as libwayland does.
 final class Fd {
   /// Wraps [file], which the [Fd] now owns.
-  Fd(RandomAccessFile file) : _file = file, _socket = null;
+  ///
+  /// [number] is the descriptor's own, where it's known.
+  Fd(RandomAccessFile file, {this.number}) : _file = file, _socket = null;
 
   /// Wraps [socket], which the [Fd] now owns: one end of a connected pair,
   /// say, to send a client in place of a pipe.
-  Fd.socket(RawSocket socket) : _file = null, _socket = socket;
+  Fd.socket(RawSocket socket) : _file = null, _socket = socket, number = null;
+
+  /// The number the system knows the descriptor by, to hand to native code
+  /// such as `mmap`, or null where it isn't known. It means nothing once the
+  /// descriptor is [closed].
+  final int? number;
 
   final RandomAccessFile? _file;
   final RawSocket? _socket;
