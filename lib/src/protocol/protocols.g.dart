@@ -3,6 +3,9 @@
 import '../resource.dart';
 import 'cursor_shape.g.dart';
 import 'fractional_scale.g.dart';
+import 'idle_inhibit.g.dart';
+import 'pointer_constraints.g.dart';
+import 'relative_pointer.g.dart';
 import 'text_input.g.dart';
 import 'viewporter.g.dart';
 import 'wayland.g.dart';
@@ -14,6 +17,9 @@ import 'xwayland_shell.g.dart';
 
 export 'cursor_shape.g.dart';
 export 'fractional_scale.g.dart';
+export 'idle_inhibit.g.dart';
+export 'pointer_constraints.g.dart';
+export 'relative_pointer.g.dart';
 export 'text_input.g.dart';
 export 'viewporter.g.dart';
 export 'wayland.g.dart';
@@ -27,6 +33,9 @@ export 'xwayland_shell.g.dart';
 const Map<String, ResourceFactory> knownInterfaces = {
   ...cursorShapeInterfaces,
   ...fractionalScaleInterfaces,
+  ...idleInhibitInterfaces,
+  ...pointerConstraintsInterfaces,
+  ...relativePointerInterfaces,
   ...textInputInterfaces,
   ...viewporterInterfaces,
   ...waylandInterfaces,
