@@ -9,6 +9,7 @@ import 'relative_pointer.g.dart';
 import 'text_input.g.dart';
 import 'viewporter.g.dart';
 import 'wayland.g.dart';
+import 'xdg_activation.g.dart';
 import 'xdg_decoration.g.dart';
 import 'xdg_dialog.g.dart';
 import 'xdg_output.g.dart';
@@ -23,6 +24,7 @@ export 'relative_pointer.g.dart';
 export 'text_input.g.dart';
 export 'viewporter.g.dart';
 export 'wayland.g.dart';
+export 'xdg_activation.g.dart';
 export 'xdg_decoration.g.dart';
 export 'xdg_dialog.g.dart';
 export 'xdg_output.g.dart';
@@ -39,6 +41,7 @@ const Map<String, ResourceFactory> knownInterfaces = {
   ...textInputInterfaces,
   ...viewporterInterfaces,
   ...waylandInterfaces,
+  ...xdgActivationInterfaces,
   ...xdgDecorationInterfaces,
   ...xdgDialogInterfaces,
   ...xdgOutputInterfaces,
