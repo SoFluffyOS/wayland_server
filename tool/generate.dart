@@ -41,6 +41,18 @@ const _protocols = [
     'text_input',
     'third_party/wayland-protocols/unstable/text-input/text-input-unstable-v3.xml',
   ),
+  (
+    'idle_inhibit',
+    'third_party/wayland-protocols/unstable/idle-inhibit/idle-inhibit-unstable-v1.xml',
+  ),
+  (
+    'pointer_constraints',
+    'third_party/wayland-protocols/unstable/pointer-constraints/pointer-constraints-unstable-v1.xml',
+  ),
+  (
+    'relative_pointer',
+    'third_party/wayland-protocols/unstable/relative-pointer/relative-pointer-unstable-v1.xml',
+  ),
 ];
 
 const _reserved = {
