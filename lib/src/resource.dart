@@ -36,6 +36,14 @@ abstract class Resource {
   /// for each interface.
   void dispatch(int opcode, List<Object?> args);
 
+  /// The registry the client bound it through, or null when another object
+  /// created it.
+  ///
+  /// A library inside a program, such as a toolkit's input method, often
+  /// has a registry of its own, apart from the toolkit's.
+  WlRegistry? get registry => _registry;
+  WlRegistry? _registry;
+
   bool _destroyed = false;
   final _destroyListeners = <void Function()>[];
 

@@ -57,6 +57,18 @@ void main() {
     expect(client.error, isNull);
   });
 
+  test('a bound object knows the registry it came through', () {
+    final client = FakeClient(server)
+      ..request(1, WlDisplay.iface, 1, [2])
+      ..request(1, WlDisplay.iface, 1, [3])
+      ..bind(2, global.name, 'wl_compositor', 6, 4)
+      ..bind(3, global.name, 'wl_compositor', 6, 5)
+      ..request(4, WlCompositor.iface, 0, [6]);
+    expect(client.client[4]!.registry, same(client.client[2]));
+    expect(client.client[5]!.registry, same(client.client[3]));
+    expect(compositor.surfaces.single.registry, isNull);
+  });
+
   test('a destructor request removes the object and frees its id', () {
     final client = FakeClient(server)
       ..request(1, WlDisplay.iface, 1, [2])
