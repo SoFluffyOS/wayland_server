@@ -6,6 +6,7 @@ import 'fractional_scale.g.dart';
 import 'idle_inhibit.g.dart';
 import 'pointer_constraints.g.dart';
 import 'relative_pointer.g.dart';
+import 'tablet.g.dart';
 import 'text_input.g.dart';
 import 'text_input_v2.g.dart';
 import 'viewporter.g.dart';
@@ -22,6 +23,7 @@ export 'fractional_scale.g.dart';
 export 'idle_inhibit.g.dart';
 export 'pointer_constraints.g.dart';
 export 'relative_pointer.g.dart';
+export 'tablet.g.dart';
 export 'text_input.g.dart';
 export 'text_input_v2.g.dart';
 export 'viewporter.g.dart';
@@ -40,6 +42,7 @@ const Map<String, ResourceFactory> knownInterfaces = {
   ...idleInhibitInterfaces,
   ...pointerConstraintsInterfaces,
   ...relativePointerInterfaces,
+  ...tabletInterfaces,
   ...textInputInterfaces,
   ...textInputV2Interfaces,
   ...viewporterInterfaces,
