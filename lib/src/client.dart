@@ -258,5 +258,5 @@ class _DisplayHandler extends WlDisplayHandler {
 class _RegistryHandler extends WlRegistryHandler {
   @override
   void bind(WlRegistry resource, int name, UntypedNewId id) =>
-      resource.client.server._bind(resource.client, name, id);
+      resource.client.server._bind(resource, name, id);
 }

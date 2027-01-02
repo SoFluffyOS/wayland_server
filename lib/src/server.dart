@@ -93,7 +93,8 @@ final class WaylandServer {
     unawaited(_connected.close());
   }
 
-  void _bind(Client client, int name, UntypedNewId id) {
+  void _bind(WlRegistry registry, int name, UntypedNewId id) {
+    final client = registry.client;
     final global = _globals[name];
     if (global == null || global.interface.name != id.interface) {
       client.postError(
@@ -123,7 +124,7 @@ final class WaylandServer {
       );
       return;
     }
-    final resource = factory(client, id.id, id.version);
+    final resource = factory(client, id.id, id.version).._registry = registry;
     client._objects[id.id] = resource;
     global._bind(resource);
   }
