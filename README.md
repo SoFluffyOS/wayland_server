@@ -12,7 +12,7 @@ It was written for Otter, where Linux programs running in a Debian container on 
 - **Shared-memory buffers.** `Shm` offers `wl_shm`, checks every buffer fits its pool, and copies out the pixels.
 - **Tested against real clients.** `wayland-info` and `weston-simple-shm` run against it in the test suite.
 
-Protocols generated now: the core protocol (`wayland.xml` 1.26), xdg-shell, viewporter, xdg-decoration, fractional-scale, cursor-shape, xdg-dialog, xwayland-shell, xdg-output, text-input v3, idle-inhibit, pointer-constraints, relative-pointer and xdg-activation (wayland-protocols 1.50).
+Protocols generated now: the core protocol (`wayland.xml` 1.26), xdg-shell, viewporter, xdg-decoration, fractional-scale, cursor-shape, xdg-dialog, xwayland-shell, xdg-output, text-input v3, idle-inhibit, pointer-constraints, relative-pointer and xdg-activation (wayland-protocols 1.50), and KDE's text-input v2, which Qt 5 uses (plasma-wayland-protocols 1.23.0).
 
 ## 🚀 Use
 

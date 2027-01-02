@@ -42,6 +42,11 @@ const _protocols = [
     'third_party/wayland-protocols/unstable/text-input/text-input-unstable-v3.xml',
   ),
   (
+    // Qt 5 knows only this one, and Qt 6 prefers it to v3.
+    'text_input_v2',
+    'third_party/plasma-wayland-protocols/src/protocols/text-input-unstable-v2.xml',
+  ),
+  (
     'idle_inhibit',
     'third_party/wayland-protocols/unstable/idle-inhibit/idle-inhibit-unstable-v1.xml',
   ),

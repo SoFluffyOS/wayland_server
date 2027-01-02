@@ -7,6 +7,7 @@ import 'idle_inhibit.g.dart';
 import 'pointer_constraints.g.dart';
 import 'relative_pointer.g.dart';
 import 'text_input.g.dart';
+import 'text_input_v2.g.dart';
 import 'viewporter.g.dart';
 import 'wayland.g.dart';
 import 'xdg_activation.g.dart';
@@ -22,6 +23,7 @@ export 'idle_inhibit.g.dart';
 export 'pointer_constraints.g.dart';
 export 'relative_pointer.g.dart';
 export 'text_input.g.dart';
+export 'text_input_v2.g.dart';
 export 'viewporter.g.dart';
 export 'wayland.g.dart';
 export 'xdg_activation.g.dart';
@@ -39,6 +41,7 @@ const Map<String, ResourceFactory> knownInterfaces = {
   ...pointerConstraintsInterfaces,
   ...relativePointerInterfaces,
   ...textInputInterfaces,
+  ...textInputV2Interfaces,
   ...viewporterInterfaces,
   ...waylandInterfaces,
   ...xdgActivationInterfaces,
