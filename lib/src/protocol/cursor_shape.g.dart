@@ -24,6 +24,7 @@
 
 import '../resource.dart';
 import '../wire.dart';
+import 'tablet.g.dart';
 import 'wayland.g.dart';
 
 /// Cursor shape manager.
@@ -82,7 +83,7 @@ final class WpCursorShapeManagerV1 extends Resource {
         handler.getTabletToolV2(
           this,
           args[0] as WpCursorShapeDeviceV1,
-          args[1] as Resource,
+          args[1] as ZwpTabletToolV2,
         );
     }
   }
@@ -104,7 +105,7 @@ abstract class WpCursorShapeManagerV1Handler {
   void getTabletToolV2(
     WpCursorShapeManagerV1 resource,
     WpCursorShapeDeviceV1 cursorShapeDevice,
-    Resource tabletTool,
+    ZwpTabletToolV2 tabletTool,
   ) {}
 }
 

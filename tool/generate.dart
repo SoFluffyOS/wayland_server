@@ -58,6 +58,7 @@ const _protocols = [
     'relative_pointer',
     'third_party/wayland-protocols/unstable/relative-pointer/relative-pointer-unstable-v1.xml',
   ),
+  ('tablet', 'third_party/wayland-protocols/stable/tablet/tablet-v2.xml'),
   (
     'xdg_activation',
     'third_party/wayland-protocols/staging/xdg-activation/xdg-activation-v1.xml',
