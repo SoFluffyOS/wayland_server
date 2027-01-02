@@ -57,4 +57,4 @@ The Linux tests need `wayland-utils` and `weston` installed (`sudo apt install w
 
 ## 📜 License
 
-MIT, like Wayland. The generated files carry the copyright notices of the protocols they come from.
+MIT, like Wayland. The generated files carry the copyright notices of the protocols they come from; text-input v2 is under MIT-CMU, whose text is in [LICENSE](LICENSE) too.
